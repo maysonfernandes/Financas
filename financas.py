@@ -334,7 +334,7 @@ imagem_fundo
 # Definindo as Configirações básicas para a busca dos dados
 periodo = '1d' # This variable is not used with start and end, but kept for clarity if needed later.
 start = '2025-01-01' # Data de Início dos dados
-final = '2026-11-25' # Data Final para busca dos Dados
+final = '2026-12-25' # Data Final para busca dos Dados
 ibov = 'Dados_Colab/IBOVDia_24-06-26.csv' # Nome do arquivo do IBOV
 filtro = 5 # Quantidade de empresas para filtro de Ranking
 
