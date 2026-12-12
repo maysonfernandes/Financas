@@ -458,3 +458,60 @@ carteira_modelo[
 
 # Salvando o DataFrame em um arquivo csv
 carteira_modelo.to_csv(f'Financas/carteira_{str(dados_acoes.tail(1).Close.T.reset_index().columns[-1])[:10]}.csv')
+
+# Carregando a imagem de fundo
+imagem_fundo_carteira = Image.open("Dados_Colab/fundo_carteira_horizontal_gray.png")
+
+# Pegando a Largura e Altura da Imagem de fundo
+imagem_largura, imagem_altura = imagem_fundo_carteira.size
+
+# Criando um contexto de desenho
+desenho = ImageDraw.Draw(imagem_fundo_carteira)
+
+# Carregando uma fonte
+caminho_fonte = "Dados_Colab/frutiger-bold.ttf"
+tamanho_fonte = 40
+fonte = ImageFont.truetype(caminho_fonte, tamanho_fonte)
+
+# Desenhando
+Y = 0
+for i in range(10):
+  # Definindo o texto a ser colocado
+  ticker_cart = f"{carteira_modelo.index[i]}"
+  score_cart = f"| {carteira_modelo[carteira_modelo.columns[6]][i]:.2f}"
+  peso_cart = f"| {carteira_modelo[carteira_modelo.columns[7]][i]:.2f} %"
+  preco_cart = f"| R$ {carteira_modelo[carteira_modelo.columns[9]][i]:.2f}"
+  qtde_cart = f"| {carteira_modelo[carteira_modelo.columns[10]][i]:.0f}"
+  v_real_cart = f"| R$ {carteira_modelo[carteira_modelo.columns[11]][i]:.2f}"
+
+  # Obtendo a caixa delimitadora do texto
+  caixa_delimitadora = desenho.textbbox((0, 0), ticker_cart, font=fonte)
+  # Calculando a posição do texto
+  x1_pos = 200
+  x2_pos = 500
+  x3_pos = 700
+  x4_pos = 1000
+  x5_pos = 1380
+  x6_pos = 1580
+  y = ((600 - caixa_delimitadora[3]) // 2) + Y
+  Y += caixa_delimitadora[3] + 25
+  # Desenhando o texto na imagem
+  desenho.text((x1_pos, y), ticker_cart, font=fonte, fill="black")
+  desenho.text((x2_pos, y), score_cart, font=fonte, fill="black")
+  desenho.text((x3_pos, y), peso_cart, font=fonte, fill="black")
+  desenho.text((x4_pos, y), preco_cart, font=fonte, fill="black")
+  desenho.text((x5_pos, y), qtde_cart, font=fonte, fill="black")
+  desenho.text((x6_pos, y), v_real_cart, font=fonte, fill="black")
+
+# Inserindo a Data no rodapé da Imagem
+data = f'{str(dados_acoes.tail(1).Close.T.reset_index().columns[-1])[8:10]}/{str(dados_acoes.tail(1).Close.T.reset_index().columns[-1])[5:7]}/{str(dados_acoes.tail(1).Close.T.reset_index().columns[-1])[:4]}'
+x_data = 1580
+y_data = 900
+desenho.text((y_data, x_data), data, font=fonte, fill="white")
+
+# Salvando a imagem modificada
+imagem_fundo_carteira.save(f"Financas/image _cart_{str(dados_acoes.tail(1).Close.T.reset_index().columns[-1])[:10]}.png", dpi=(1200, 1200))
+
+# Exibindo uma mensagem de sucesso
+print(f"Texto adicionado à imagem e salvo como image _cart_{str(dados_acoes.tail(1).Close.T.reset_index().columns[-1])[:10]}.png")
+    
