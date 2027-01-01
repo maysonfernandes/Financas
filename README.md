@@ -1,7 +1,7 @@
 # Finanças
 
 <!-- FINANCAS_START -->
-Última atualização: **2026-12-31 01:45 UTC**
+Última atualização: **2027-01-01 01:57 UTC**
 
 - Dados salvos em: `Dados_Colab/resumo.csv`
 - Gráfico atualizado:
